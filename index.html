@@ -1,774 +1,711 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#160b13">
 <title>For My Forever Person ❤️</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap');
+
+:root {
+    --gold: #d9aa78;
+    --pink: #edb8c5;
+    --dark: #10070d;
+    --wine: #351522;
+}
+
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 html, body {
     width: 100%;
     height: 100%;
     overflow: hidden;
+    background: var(--dark);
 }
 
 body {
-    background: #160b13;
-    color: #f8e5e9;
+    color: #fff4f1;
     font-family: 'Poppins', sans-serif;
 }
 
-#website {
-    position: relative;
-    width: 100%;
-    height: 100dvh;
+button {
+    font-family: inherit;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
     overflow: hidden;
-    perspective: 1200px;
+    z-index: 20;
+}
+
+.particle {
+    position: absolute;
+    bottom: -30px;
+    color: #eab2c2;
+    opacity: 0;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: .7; }
+    85% { opacity: .5; }
+    100% {
+        transform: translateY(-110vh) rotate(260deg);
+        opacity: 0;
+    }
 }
 
 .page {
-    position: absolute;
+    position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    min-height: 100dvh;
-    padding: 24px;
-    overflow: hidden;
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 18px;
     text-align: center;
-    background:
-        radial-gradient(ellipse at 50% 40%, #492235 0%, #24111d 48%, #100810 100%);
     opacity: 0;
     visibility: hidden;
-    transform: rotateY(12deg) scale(.96);
-    transition:
-        opacity .7s ease,
-        transform .7s ease,
-        visibility .7s;
+    transform: scale(.96) translateY(15px);
+    transition: opacity .7s ease, transform .7s ease, visibility .7s;
+    z-index: 1;
+    background:
+        radial-gradient(ellipse at 50% 40%, #4b1b2b 0%, #210d18 48%, #10070d 100%);
 }
 
 .page.active {
     opacity: 1;
     visibility: visible;
-    transform: rotateY(0) scale(1);
+    transform: scale(1) translateY(0);
     z-index: 2;
 }
 
-.page.previous {
-    transform: rotateY(-12deg) scale(.96);
+.page::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(217,170,120,.22);
+    pointer-events: none;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 10px;
+    margin-bottom: 12px;
 }
 
 h1, h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 500;
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    color: #f4c9d3;
 }
 
 h1 {
-    font-size: clamp(36px, 9vw, 65px);
-    color: #f8dce5;
+    font-size: clamp(42px, 10vw, 76px);
     line-height: 1.1;
-    text-shadow: 0 0 25px #c36b8b55;
 }
 
-.small-text {
-    color: #d9a5b5;
-    font-size: 9px;
-    letter-spacing: 4px;
-    margin-bottom: 20px;
+h2 {
+    font-size: clamp(36px, 8vw, 56px);
+    line-height: 1.1;
 }
 
 .subtitle {
-    color: #d2aeb9;
+    font-family: 'Cormorant Garamond', serif;
+    color: #ead4d2;
+    font-size: clamp(17px, 4vw, 23px);
+    margin-top: 12px;
+}
+
+.small-date {
+    color: var(--gold);
+    letter-spacing: 5px;
     font-size: 12px;
-    margin-top: 15px;
-}
-
-.heart {
-    color: #ed8ba9;
-    animation: heartbeat 1.5s infinite;
-}
-
-@keyframes heartbeat {
-    50% { transform: scale(1.25); }
-}
-
-@keyframes float {
-    50% { transform: translateY(-12px); }
+    margin-top: 24px;
 }
 
 /* ENVELOPE */
 
-.envelope {
-    width: min(220px, 65vw);
-    height: 145px;
-    position: relative;
-    margin: 65px 0 35px;
-    cursor: pointer;
-    animation: float 3s ease-in-out infinite;
-    filter: drop-shadow(0 15px 25px #0009);
+.envelope-scene {
+    width: min(290px, 75vw);
+    height: 205px;
     perspective: 1000px;
+    margin: 25px auto;
+    cursor: pointer;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    background: #6c3445;
+    border-radius: 8px;
+    box-shadow: 0 25px 60px #0008;
 }
 
 .envelope-back {
     position: absolute;
     inset: 0;
-    background: #9c405e;
-    border-radius: 5px;
+    background: linear-gradient(140deg, #9a5265, #542436);
+    border-radius: 8px;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ad6577;
+    clip-path: polygon(0 0, 100% 0, 50% 62%);
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 4;
 }
 
 .envelope-front {
     position: absolute;
     inset: 0;
-    background: linear-gradient(145deg, #b85d78, #76263f);
-    clip-path: polygon(0 0,100% 0,100% 100%,0 100%);
+    background: linear-gradient(145deg, #7c3b50, #4d2031);
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
     z-index: 3;
-    border-radius: 5px;
 }
 
-.envelope-front::after {
-    content: "";
+.seal {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(35deg, transparent 49%, #d88ba0 50%, transparent 51%);
-}
-
-.envelope-flap {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(145deg, #d7869e, #a94b69);
-    clip-path: polygon(0 0,100% 0,50% 58%);
-    transform-origin: top center;
-    transition: transform 1s ease;
-    z-index: 4;
-}
-
-.letter-preview {
-    position: absolute;
-    width: 85%;
-    height: 110px;
-    left: 7.5%;
-    top: 5px;
-    background: #fff0e9;
-    color: #ad4966;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 30px;
-    border-radius: 4px;
-    z-index: 2;
-    transition: transform 1.5s ease;
-}
-
-.envelope-heart {
-    position: absolute;
-    top: 52%;
+    top: 45%;
     left: 50%;
     transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f4d3a4, #b77c45);
+    color: #67283b;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
     z-index: 5;
-    font-size: 31px;
-    color: #ffe2e9;
-    transition: opacity .4s;
+    box-shadow: 0 0 24px #e5b68a88;
 }
 
-.tap-text {
-    font-size: 9px;
-    letter-spacing: 4px;
-    color: #e2aebe;
-    animation: glow 2s infinite alternate;
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
 }
 
-@keyframes glow {
-    to { opacity: .5; }
+.tap {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #e8b6c3;
+    margin-top: 14px;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .45; }
 }
 
 /* WELCOME */
 
-.couple-names {
-    font-size: clamp(38px, 10vw, 58px);
-    color: #f6d5df;
+.welcome-heart {
+    font-size: 36px;
+    margin-bottom: 16px;
+    animation: heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.18); }
+}
+
+.signature {
+    font-family: 'Great Vibes', cursive;
+    color: var(--gold);
+    font-size: 30px;
     margin-top: 20px;
 }
 
-.welcome-message {
-    max-width: 300px;
-    color: #dfbdc8;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 23px;
-    font-style: italic;
-    line-height: 1.5;
-    margin-top: 25px;
+/* LETTER */
+
+.letter-page {
+    background:
+        radial-gradient(ellipse at center, #49202d 0%, #210e19 65%, #10070d 100%);
 }
 
-.welcome-signature {
-    color: #d9a5b5;
-    font-size: 11px;
-    margin: 30px 0;
+.letter-card {
+    position: relative;
+    width: min(620px, 92vw);
+    max-height: 76dvh;
+    min-height: 0;
+    padding: clamp(16px, 3vh, 27px) clamp(17px, 5vw, 38px);
+    background:
+        linear-gradient(145deg, #fff0e8, #f1d9d1 55%, #e7c6bd);
+    color: #4a2630;
+    border: 1px solid #d9aa78;
+    box-shadow:
+        0 0 0 5px rgba(217,170,120,.09),
+        0 20px 65px #0008;
+    border-radius: 3px;
+    overflow: hidden;
+    transform: rotateX(8deg) scale(.92);
+    opacity: 0;
+    transition: transform 1s ease, opacity 1s ease;
+}
+
+.page.active .letter-card {
+    transform: rotateX(0) scale(1);
+    opacity: 1;
+    transition-delay: .2s;
+}
+
+.letter-card::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid #c89b80;
+    pointer-events: none;
+}
+
+.letter-heading {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(28px, 6vw, 42px);
+    color: #8c4057;
+    margin-bottom: 8px;
+}
+
+.letter-content {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(12px, 2.05vh, 16px);
+    line-height: 1.38;
+    font-weight: 600;
+    text-align: left;
+    position: relative;
+    z-index: 1;
+}
+
+.letter-content p {
+    margin-bottom: 7px;
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+.page.active .letter-content p {
+    animation: inkReveal .8s ease forwards;
+}
+
+.page.active .letter-content p:nth-child(1) { animation-delay: .55s; }
+.page.active .letter-content p:nth-child(2) { animation-delay: .8s; }
+.page.active .letter-content p:nth-child(3) { animation-delay: 1.05s; }
+.page.active .letter-content p:nth-child(4) { animation-delay: 1.3s; }
+.page.active .letter-content p:nth-child(5) { animation-delay: 1.55s; }
+.page.active .letter-content p:nth-child(6) { animation-delay: 1.8s; }
+.page.active .letter-content p:nth-child(7) { animation-delay: 2.05s; }
+.page.active .letter-content p:nth-child(8) { animation-delay: 2.3s; }
+
+@keyframes inkReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter-sign {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(22px, 4.5vw, 30px);
+    color: #99465c;
+    text-align: right;
+    margin-top: 7px;
+}
+
+/* MEMORIES */
+
+.memory-frame {
+    width: min(390px, 82vw);
+    height: min(54dvh, 440px);
+    padding: 10px;
+    background: linear-gradient(145deg, #f8e2d8, #c99a83, #f6d5ce);
+    border-radius: 4px;
+    box-shadow: 0 25px 60px #0009;
+    transform: perspective(900px) rotateY(-5deg) rotateX(3deg);
+    animation: frameFloat 4s ease-in-out infinite;
+    margin: 12px 0;
+}
+
+@keyframes frameFloat {
+    50% {
+        transform: perspective(900px) rotateY(5deg) rotateX(-2deg) translateY(-7px);
+    }
+}
+
+.memory-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #28131b;
+    display: block;
+}
+
+.memory-caption {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 3.8vw, 21px);
+    color: #f1d2d3;
+    max-width: 520px;
+    line-height: 1.35;
+    min-height: 48px;
+    padding: 0 10px;
+}
+
+/* FINAL */
+
+.final-heart {
+    font-size: 65px;
+    animation: heartbeat 1.8s infinite;
+    margin: 12px 0;
+}
+
+.final-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: #eac9ce;
+    margin-top: 15px;
+}
+
+.final-sign {
+    font-family: 'Great Vibes', cursive;
+    color: var(--gold);
+    font-size: 42px;
+    margin-top: 25px;
 }
 
 /* BUTTONS */
 
-.next-button {
-    background: linear-gradient(135deg, #d58aa1, #873b58);
-    border: 1px solid #eab6c6;
-    color: white;
-    padding: 14px 28px;
-    border-radius: 40px;
-    font-family: inherit;
-    font-size: 11px;
-    letter-spacing: 1px;
-    cursor: pointer;
-    box-shadow: 0 5px 25px #d58aa144;
-}
-
-.next-button:active {
-    transform: scale(.96);
-}
-
-.back-button {
-    background: transparent;
-    border: 1px solid #bd8297;
-    color: #e9c4d0;
-    padding: 10px 22px;
-    border-radius: 30px;
-    font-family: inherit;
-    font-size: 11px;
-    cursor: pointer;
-}
-
-/* LOVE LETTER */
-
-.letter-card {
-    width: min(440px, 100%);
-    max-height: 72dvh;
-    padding: 23px;
-    overflow-y: auto;
-    overflow-x: hidden;
-    background: linear-gradient(145deg, #fff0e9, #eed4d0);
-    color: #633448;
-    border-radius: 5px;
-    box-shadow: 0 15px 50px #0008;
-    text-align: left;
-}
-
-.letter-card h2 {
-    text-align: center;
-    font-size: 30px;
-    margin-bottom: 18px;
-    color: #943f60;
-}
-
-.letter-card p {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 17px;
-    line-height: 1.55;
-    margin-bottom: 12px;
-}
-
-.letter-card .sign {
-    text-align: right;
-    font-weight: 600;
-    color: #963f60;
-}
-
-.letter-page .back-button,
-.letter-page .next-button {
-    margin-top: 13px;
-}
-
-/* PHOTO MEMORY PAGES */
-
-.memory-frame {
-    width: min(310px, 78vw);
-    height: min(47dvh, 390px);
-    padding: 10px;
-    background: linear-gradient(145deg, #f5d7df, #9e526c);
-    border-radius: 5px;
-    box-shadow: 0 20px 55px #0009, 0 0 30px #dc91ad33;
-    animation: float 4s ease-in-out infinite;
-    transform: rotate(-2deg);
-}
-
-.memory-frame img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border: 2px solid #fff0e9;
-}
-
-.memory-title {
-    font-family: 'Cormorant Garamond', serif;
-    color: #f5d4df;
-    font-size: 30px;
-    margin-top: 22px;
-}
-
-.memory-caption {
-    color: #d9b9c5;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 18px;
-    font-style: italic;
-    line-height: 1.4;
-    max-width: 320px;
-    margin: 10px auto 22px;
-}
-
-.memory-controls {
+.controls {
     display: flex;
+    gap: 12px;
     justify-content: center;
     align-items: center;
-    gap: 12px;
+    margin-top: 18px;
+    z-index: 5;
+    position: relative;
 }
 
-/* FINAL PAGE */
-
-.final-message {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 23px;
-    color: #eac3d0;
-    line-height: 1.7;
-    max-width: 320px;
-    margin: 25px auto;
+.btn {
+    border: 1px solid #d9aa78;
+    color: #f8d9dc;
+    background: rgba(74, 27, 44, .65);
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: .3s;
 }
 
-.final-heart {
-    font-size: 70px;
-    color: #ee8ca8;
-    text-shadow: 0 0 35px #e87999;
-    animation: heartbeat 1.5s infinite;
+.btn:hover {
+    background: #d9aa78;
+    color: #32121f;
+    box-shadow: 0 0 20px #d9aa7888;
 }
 
-.final-signature {
-    color: #f1c5d1;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 25px;
-    font-style: italic;
-    margin-top: 25px;
+.hidden {
+    display: none !important;
 }
 
-/* SMALL MOBILE SCREENS */
+@media (max-height: 700px) {
+    .page { padding: 16px 14px; }
+    .letter-card { max-height: 73dvh; padding: 12px 20px; }
+    .letter-content { font-size: clamp(11px, 1.85vh, 14px); line-height: 1.28; }
+    .letter-content p { margin-bottom: 5px; }
+    .memory-frame { height: min(48dvh, 340px); }
+    .controls { margin-top: 10px; }
+}
 
-@media (max-height: 680px) {
-    .envelope {
-        margin: 35px 0 22px;
-        height: 120px;
-    }
+@media (max-width: 380px) {
+    .letter-card { padding: 13px 16px; }
+    .letter-content { font-size: 11.5px; }
+    .letter-heading { font-size: 29px; }
+    .btn { padding: 9px 16px; }
+}
 
-    .memory-frame {
-        height: 39dvh;
-    }
-
-    .letter-card {
-        max-height: 65dvh;
-    }
-
-    .memory-title {
-        margin-top: 12px;
-    }
+@media (max-height: 570px) {
+    .letter-card { max-height: 68dvh; }
+    .letter-content { font-size: 10.5px; line-height: 1.2; }
+    .letter-content p { margin-bottom: 3px; }
+    .letter-heading { font-size: 25px; margin-bottom: 3px; }
+    .letter-sign { font-size: 20px; margin-top: 2px; }
+    .memory-frame { height: 40dvh; }
 }
 </style>
 </head>
 
 <body>
 
-<main id="website">
+<div id="particles"></div>
 
 <!-- PAGE 1: ENVELOPE -->
+<section class="page active" id="page0">
+    <div class="eyebrow">A little surprise for you</div>
+    <h1>My Forever Person</h1>
+    <p class="subtitle">A letter from my heart, just for you.</p>
 
-<section class="page active" id="envelope-page">
-
-    <p class="small-text">A LITTLE SURPRISE FOR YOU</p>
-
-    <h1>My Dearest Rizwan</h1>
-
-    <p class="subtitle">Someone has a special message for you...</p>
-
-    <div class="envelope" id="envelope">
-
-        <div class="envelope-back"></div>
-
-        <div class="letter-preview">❤️</div>
-
-        <div class="envelope-front"></div>
-
-        <div class="envelope-flap"></div>
-
-        <div class="envelope-heart">♥</div>
-
+    <div class="envelope-scene" onclick="openEnvelope()">
+        <div class="envelope" id="envelope">
+            <div class="envelope-back"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-front"></div>
+            <div class="seal">♥</div>
+        </div>
     </div>
 
-    <p class="tap-text">TAP THE ENVELOPE TO OPEN</p>
-
-    <p class="welcome-signature">With love, Sana ❤️</p>
-
+    <div class="tap">✦ TAP THE ENVELOPE TO OPEN ✦</div>
+    <div class="small-date">10 JANUARY</div>
 </section>
-
 
 <!-- PAGE 2: WELCOME -->
+<section class="page" id="page1">
+    <div class="welcome-heart">❤️</div>
+    <div class="eyebrow">To my favourite person</div>
+    <h1>For You, Rizwan</h1>
+    <p class="subtitle">Some feelings are too beautiful for ordinary words.</p>
+    <div class="signature">With love, Sana</div>
 
-<section class="page" id="welcome-page">
-
-    <p class="small-text">A SPECIAL DAY FOR US</p>
-
-    <h1>Happy Anniversary</h1>
-
-    <h2 class="couple-names">
-        Sana <span class="heart">❤️</span> Rizwan
-    </h2>
-
-    <p class="welcome-message">
-        Every love story is beautiful,
-        but ours is my favourite.
-    </p>
-
-    <p class="welcome-signature">
-        A little surprise, made with love by Sana.
-    </p>
-
-    <button class="next-button" onclick="goTo(2)">
-        Begin Our Story ♥
-    </button>
-
+    <div class="controls">
+        <button class="btn" onclick="goTo(0)">BACK</button>
+        <button class="btn" onclick="goTo(2)">READ MY LETTER ✦</button>
+    </div>
 </section>
-
 
 <!-- PAGE 3: LOVE LETTER -->
-
-<section class="page letter-page" id="letter-page">
-
-    <p class="small-text">A MESSAGE FROM MY HEART</p>
+<section class="page letter-page" id="page2">
+    <div class="eyebrow">A message from my heart</div>
 
     <div class="letter-card">
+        <div class="letter-heading">My Dearest Love, ❤️</div>
 
-        <h2>My Dearest Love ❤️</h2>
+        <div class="letter-content">
+            <p>Happy Anniversary, my favourite person!</p>
 
-        <p>Happy Anniversary, my favourite person!</p>
+            <p>On this special day, I just want to remind you how lucky I am to have a husband like you. Marrying you was one of the most beautiful decisions of my life.</p>
 
-        <p>
-        On this special day, I just want to remind you
-        how lucky I am to have a husband like you.
-        Marrying you was one of the most beautiful
-        decisions of my life.
-        </p>
+            <p>I love your understanding nature, your open-minded thoughts, and the way you always support me in every situation. You never stop me from being myself, and that means more to me than words can express.</p>
 
-        <p>
-        I love your understanding nature, your open-minded
-        thoughts, and the way you always support me in
-        every situation. You never stop me from being
-        myself, and that means more to me than words
-        can express.
-        </p>
+            <p>Thank you for being my understanding partner, my biggest support, and the most loving father to our little boy. Thank you for loving me, understanding me, and always standing beside me.</p>
 
-        <p>
-        Thank you for being my understanding partner,
-        my biggest support, and the most loving father
-        to our little boy. Thank you for loving me,
-        understanding me, and always standing beside me.
-        </p>
+            <p>I don't need a perfect life; I just want you by my side in every chapter of it. I don't know what the future holds, but I know I want every tomorrow with you.</p>
 
-        <p>
-        I don't need a perfect life; I just want you
-        by my side in every chapter of it. I don't know
-        what the future holds, but I know I want every
-        tomorrow with you.
-        </p>
+            <p>May Allah always keep our little family happy, blessed, and together forever.</p>
 
-        <p>
-        May Allah always keep our little family happy,
-        blessed, and together forever.
-        </p>
+            <p>I would choose you again and again, in every lifetime and every chapter.</p>
 
-        <p>
-        I would choose you again and again, in every
-        lifetime and every chapter.
-        </p>
+            <p>Happy Marriage Anniversary, My Forever Person! ❤️</p>
+        </div>
 
-        <p><strong>
-        Happy Marriage Anniversary, My Forever Person! ❤️
-        </strong></p>
-
-        <p class="sign">
-        With all my love,<br>
-        Your Wife ❤️
-        </p>
-
+        <div class="letter-sign">With all my love,<br>Your Wife ❤️</div>
     </div>
 
-    <button class="next-button" onclick="goTo(3)">
-        Our Beautiful Memories ♥
-    </button>
-
+    <div class="controls">
+        <button class="btn" onclick="goTo(1)">BACK</button>
+        <button class="btn" onclick="goTo(3)">OUR MEMORIES ✦</button>
+    </div>
 </section>
-
 
 <!-- PAGE 4: MEMORY 1 -->
-
-<section class="page memory-page" id="memory-1">
-
-    <p class="small-text">A BEAUTIFUL MEMORY · 01 / 07</p>
-
+<section class="page memory-page" id="page3">
+    <div class="eyebrow">A beautiful beginning · 01 / 07</div>
+    <h2>Our Little World</h2>
     <div class="memory-frame">
-        <img src="assets/images/memory-01.jpg" alt="Memory 1">
+        <img src="memory-01.jpg" alt="Our memory 1">
     </div>
-
-    <h2 class="memory-title">Together with blessings</h2>
-
-    <p class="memory-caption">
-        Every beautiful journey becomes more special
-        when we walk together, with Allah's blessings. ❤️
-    </p>
-
-    <div class="memory-controls">
-        <button class="back-button" onclick="goTo(2)">Back</button>
-        <button class="next-button" onclick="goTo(4)">Next ♥</button>
+    <p class="memory-caption">Every beautiful journey becomes more special when we walk together, with Allah's blessings. ❤️</p>
+    <div class="controls">
+        <button class="btn" onclick="goTo(2)">BACK</button>
+        <button class="btn" onclick="goTo(4)">NEXT ✦</button>
     </div>
-
 </section>
-
 
 <!-- PAGE 5: MEMORY 2 -->
-
-<section class="page memory-page" id="memory-2">
-
-    <p class="small-text">A BEAUTIFUL MEMORY · 02 / 07</p>
-
+<section class="page memory-page" id="page4">
+    <div class="eyebrow">Little moments · 02 / 07</div>
+    <h2>My Favourite</h2>
     <div class="memory-frame">
-        <img src="assets/images/memory-02.jpg" alt="Memory 2">
+        <img src="memory-02.jpg" alt="Our memory 2">
     </div>
-
-    <h2 class="memory-title">My Favourite Person</h2>
-
-    <p class="memory-caption">
-        Among all the beautiful things in life,
-        you will always be my favourite. ❤️
-    </p>
-
-    <div class="memory-controls">
-        <button class="back-button" onclick="goTo(3)">Back</button>
-        <button class="next-button" onclick="goTo(5)">Next ♥</button>
+    <p class="memory-caption">Among all the beautiful things in life, you will always be my favourite. ❤️</p>
+    <div class="controls">
+        <button class="btn" onclick="goTo(3)">BACK</button>
+        <button class="btn" onclick="goTo(5)">NEXT ✦</button>
     </div>
-
 </section>
-
 
 <!-- PAGE 6: MEMORY 3 -->
-
-<section class="page memory-page" id="memory-3">
-
-    <p class="small-text">A BEAUTIFUL MEMORY · 03 / 07</p>
-
+<section class="page memory-page" id="page5">
+    <div class="eyebrow">Together always · 03 / 07</div>
+    <h2>Just Us</h2>
     <div class="memory-frame">
-        <img src="assets/images/memory-03.jpg" alt="Memory 3">
+        <img src="memory-03.jpg" alt="Our memory 3">
     </div>
-
-    <h2 class="memory-title">Simple Happiness</h2>
-
-    <p class="memory-caption">
-        It's never about where we are,
-        it's always about being together. ❤️
-    </p>
-
-    <div class="memory-controls">
-        <button class="back-button" onclick="goTo(4)">Back</button>
-        <button class="next-button" onclick="goTo(6)">Next ♥</button>
+    <p class="memory-caption">It's never about where we are, it's always about being together.</p>
+    <div class="controls">
+        <button class="btn" onclick="goTo(4)">BACK</button>
+        <button class="btn" onclick="goTo(6)">NEXT ✦</button>
     </div>
-
 </section>
-
 
 <!-- PAGE 7: MEMORY 4 -->
-
-<section class="page memory-page" id="memory-4">
-
-    <p class="small-text">A BEAUTIFUL MEMORY · 04 / 07</p>
-
+<section class="page memory-page" id="page6">
+    <div class="eyebrow">A memory to treasure · 04 / 07</div>
+    <h2>Little Things</h2>
     <div class="memory-frame">
-        <img src="assets/images/memory-04.jpg" alt="Memory 4">
+        <img src="memory-04.jpg" alt="Our memory 4">
     </div>
-
-    <h2 class="memory-title">Every Little Moment</h2>
-
-    <p class="memory-caption">
-        The smallest moments with you
-        become my biggest memories. ❤️
-    </p>
-
-    <div class="memory-controls">
-        <button class="back-button" onclick="goTo(5)">Back</button>
-        <button class="next-button" onclick="goTo(7)">Next ♥</button>
+    <p class="memory-caption">The smallest moments with you become my biggest memories.</p>
+    <div class="controls">
+        <button class="btn" onclick="goTo(5)">BACK</button>
+        <button class="btn" onclick="goTo(7)">NEXT ✦</button>
     </div>
-
 </section>
-
 
 <!-- PAGE 8: MEMORY 5 -->
-
-<section class="page memory-page" id="memory-5">
-
-    <p class="small-text">A BEAUTIFUL MEMORY · 05 / 07</p>
-
+<section class="page memory-page" id="page7">
+    <div class="eyebrow">My strength · 05 / 07</div>
+    <h2>My Safe Place</h2>
     <div class="memory-frame">
-        <img src="assets/images/memory-05.jpg" alt="Memory 5">
+        <img src="memory-05.jpg" alt="Our memory 5">
     </div>
-
-    <h2 class="memory-title">Always By My Side</h2>
-
-    <p class="memory-caption">
-        Thank you for being my strength,
-        my comfort and my happiness. ❤️
-    </p>
-
-    <div class="memory-controls">
-        <button class="back-button" onclick="goTo(6)">Back</button>
-        <button class="next-button" onclick="goTo(8)">Next ♥</button>
+    <p class="memory-caption">Thank you for being my strength, my comfort and my happiness.</p>
+    <div class="controls">
+        <button class="btn" onclick="goTo(6)">BACK</button>
+        <button class="btn" onclick="goTo(8)">NEXT ✦</button>
     </div>
-
 </section>
-
 
 <!-- PAGE 9: MEMORY 6 -->
-
-<section class="page memory-page" id="memory-6">
-
-    <p class="small-text">A BEAUTIFUL MEMORY · 06 / 07</p>
-
+<section class="page memory-page" id="page8">
+    <div class="eyebrow">Our forever · 06 / 07</div>
+    <h2>A Promise</h2>
     <div class="memory-frame">
-        <img src="assets/images/memory-06.jpg" alt="Memory 6">
+        <img src="memory-06.jpg" alt="Our memory 6">
     </div>
-
-    <h2 class="memory-title">The Beginning of Forever</h2>
-
-    <p class="memory-caption">
-        The day our forever began.
-        A promise that I would choose you again and again. ❤️
-    </p>
-
-    <div class="memory-controls">
-        <button class="back-button" onclick="goTo(7)">Back</button>
-        <button class="next-button" onclick="goTo(9)">Next ♥</button>
+    <p class="memory-caption">The day our forever began. A beautiful promise that I would choose you again and again.</p>
+    <div class="controls">
+        <button class="btn" onclick="goTo(7)">BACK</button>
+        <button class="btn" onclick="goTo(9)">NEXT ✦</button>
     </div>
-
 </section>
-
 
 <!-- PAGE 10: MEMORY 7 -->
-
-<section class="page memory-page" id="memory-7">
-
-    <p class="small-text">A BEAUTIFUL MEMORY · 07 / 07</p>
-
+<section class="page memory-page" id="page9">
+    <div class="eyebrow">Always and forever · 07 / 07</div>
+    <h2>My Home</h2>
     <div class="memory-frame">
-        <img src="assets/images/memory-07.jpg" alt="Memory 7">
+        <img src="memory-07.jpg" alt="Our memory 7">
     </div>
-
-    <h2 class="memory-title">My Forever</h2>
-
-    <p class="memory-caption">
-        Years may pass, but my heart
-        will always find its home in you. ❤️
-    </p>
-
-    <div class="memory-controls">
-        <button class="back-button" onclick="goTo(8)">Back</button>
-        <button class="next-button" onclick="goTo(10)">Forever ♥</button>
+    <p class="memory-caption">Years may pass, but my heart will always find its home in you.</p>
+    <div class="controls">
+        <button class="btn" onclick="goTo(8)">BACK</button>
+        <button class="btn" onclick="goTo(10)">ONE LAST THING ❤️</button>
     </div>
-
 </section>
 
+<!-- PAGE 11: FOREVER -->
+<section class="page" id="page10">
+    <div class="eyebrow">And my favourite chapter is still being written...</div>
+    <div class="final-heart">❤️</div>
+    <h1>Forever & Always</h1>
+    <p class="final-text">My today, my tomorrow, my always.</p>
+    <p class="subtitle">May Allah keep our little family together forever.</p>
+    <div class="final-sign">Forever yours, Sana ❤️</div>
 
-<!-- PAGE 11: ENDING -->
-
-<section class="page" id="final-page">
-
-    <p class="small-text">AND MY STORY WILL ALWAYS BE YOU</p>
-
-    <h1>Forever Together</h1>
-
-    <div class="final-heart">♥</div>
-
-    <p class="final-message">
-        I don't need a perfect world.
-        I just need you, our little family,
-        and a lifetime of beautiful tomorrows.
-    </p>
-
-    <h2 class="final-signature">
-        Forever Yours,<br>Sana ❤️
-    </h2>
-
-    <p class="subtitle">My love, my life, my forever.</p>
-
-    <button class="back-button" style="margin-top:30px"
-        onclick="goTo(9)">
-        Back to Our Memories
-    </button>
-
+    <div class="controls">
+        <button class="btn" onclick="goTo(9)">BACK</button>
+        <button class="btn" onclick="goTo(0)">READ AGAIN ♡</button>
+    </div>
 </section>
-
-</main>
 
 <script>
-
-const pages = document.querySelectorAll(".page");
 let currentPage = 0;
-let envelopeOpened = false;
+const pages = document.querySelectorAll(".page");
 
-function goTo(pageNumber) {
-
-    const nextPage = pages[pageNumber];
-
-    if (!nextPage) return;
+function goTo(index) {
+    if (index < 0 || index >= pages.length) return;
 
     pages[currentPage].classList.remove("active");
-    pages[currentPage].classList.remove("previous");
+    currentPage = index;
 
-    if (pageNumber < currentPage) {
-        pages[currentPage].classList.add("previous");
+    // Restart the letter's writing animation whenever it opens.
+    if (index === 2) {
+        const paragraphs = pages[2].querySelectorAll(".letter-content p");
+        paragraphs.forEach(p => {
+            p.style.animation = "none";
+            p.style.opacity = "0";
+            p.style.transform = "translateY(8px)";
+        });
+
+        void pages[2].offsetWidth;
+
+        paragraphs.forEach((p, i) => {
+            p.style.animation = `inkReveal .8s ease ${.55 + i * .25}s forwards`;
+        });
     }
 
-    nextPage.classList.remove("previous");
-    nextPage.classList.add("active");
-
-    currentPage = pageNumber;
-
+    pages[currentPage].classList.add("active");
 }
 
-document.getElementById("envelope")
-.addEventListener("click", function() {
+function openEnvelope() {
+    const envelope = document.getElementById("envelope");
 
-    if (envelopeOpened) return;
+    if (envelope.classList.contains("open")) return;
 
-    envelopeOpened = true;
+    envelope.classList.add("open");
 
-    const flap = document.querySelector(".envelope-flap");
-    const heart = document.querySelector(".envelope-heart");
-    const letter = document.querySelector(".letter-preview");
-
-    flap.style.transform = "rotateX(180deg)";
-    heart.style.opacity = "0";
-
-    letter.style.transform = "translateY(-100px)";
-
-    setTimeout(function() {
+    setTimeout(() => {
         goTo(1);
-    }, 1800);
+    }, 1100);
+}
 
+// Floating hearts and tiny sparkles.
+const particleArea = document.getElementById("particles");
+const symbols = ["♡", "♥", "✧", "·"];
+
+function createParticle() {
+    const particle = document.createElement("span");
+    particle.className = "particle";
+    particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.fontSize = (10 + Math.random() * 14) + "px";
+    particle.style.animationDuration = (8 + Math.random() * 8) + "s";
+
+    particleArea.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 17000);
+}
+
+setInterval(createParticle, 850);
+
+// Keep keyboard navigation convenient.
+document.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight" && currentPage > 0 && currentPage < 10) {
+        goTo(currentPage + 1);
+    }
+
+    if (event.key === "ArrowLeft" && currentPage > 0) {
+        goTo(currentPage - 1);
+    }
 });
-
 </script>
 
 </body>
 </html>
+```
